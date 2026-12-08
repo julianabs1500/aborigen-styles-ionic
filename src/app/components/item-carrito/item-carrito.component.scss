@@ -1,0 +1,49 @@
+.talla{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    ion-label{
+        font-size: 20px;
+    }
+}
+
+.name{
+    color: white;
+    font-weight: bold;
+    font-size: 26px;
+}
+.cantidad-label{
+    font-size: 20px;
+}
+.cantidad{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.boton-cantidad{
+    border-radius: 91% !important;
+    height: 28px !important;
+    width: 28px !important;
+    font-size: 38px !important;
+}
+
+// .img-col{
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+// }
+.imgColor{
+    max-height: 12vh;
+    border-radius: 13px;
+}
+.color-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  display: inline-block;
+  margin-left: 8px;
+}

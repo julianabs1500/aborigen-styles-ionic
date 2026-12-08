@@ -1,0 +1,39 @@
+<app-header componentName="Productos"></app-header>
+
+<ion-content>
+
+  <ion-searchbar
+  mode="ios"
+  placeholder="buscar"
+  (ionChange)="onSearchChange($event)"
+  [debounce]="250"
+  showCancelButton="focus"></ion-searchbar>
+ 
+ <ion-fab (click)="presentPopover()" vertical="bottom" horizontal="center" slot="fixed">
+  <ion-fab-button>
+    <ion-icon name="add"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
+
+ <br>
+ <ion-item *ngFor="let producto of productos | filtro:buscar">
+  <ion-label>{{producto.name}}</ion-label>
+  <ion-buttons slot="end">
+    <ion-button (click)="editProduct(producto)">
+      <ion-icon slot="icon-only" name="create-sharp"></ion-icon>
+    </ion-button>
+    <ion-button (click)="deleteProduct(producto)" >
+      <ion-icon slot="icon-only" color="danger" name="trash-bin"></ion-icon>
+    </ion-button>
+  </ion-buttons>
+ </ion-item>
+ 
+ <!-- <ion-infinite-scroll threshold="100px" (ionInfinite)="loadData($event)">
+  <ion-infinite-scroll-content
+    loadingSpinner="crescent"
+    >
+  </ion-infinite-scroll-content>
+</ion-infinite-scroll> -->
+ 
+ <br><br><br>
+</ion-content>

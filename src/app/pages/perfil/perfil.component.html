@@ -1,0 +1,29 @@
+<app-header *ngIf="auth.user" componentName={{auth.user.name}}></app-header>
+
+<ion-content>
+    <img (click)="edit()" class="icon_edit" src="../../../assets/iconos/editar.png" alt="">
+    <div class="flex">
+        <div>
+            <img class="img" alt="" [src]="user['foto']" />
+        </div>
+       
+        <div class="name">
+            {{user.name}}
+        </div>
+        <div class="datos">
+           Email : {{user.email}} <br>
+           Celular :  {{user.phone}} <br>
+           Ubicacion :  {{ubication}} <br>
+           Descripcion de la ubicacion : {{user.ubicationDescription}}
+        </div>
+
+        <ion-button (click)="goPedidos()">
+            Mis pedidos
+        </ion-button>
+    </div>
+
+   
+       
+  
+   
+</ion-content>

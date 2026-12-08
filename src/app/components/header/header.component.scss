@@ -1,0 +1,28 @@
+.container-cart{
+    position: relative;
+    .circle{
+        content: '';
+        background-color: #3880ff ;
+        border-radius: 50%;
+        height: 25px;
+        width: 25px;
+        position: absolute;
+        top: 4px;
+        right: 0;
+        color: white;
+        text-align: center;
+        font-size: 22px;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+    }
+    ion-icon{
+        margin-top: 10px;
+        margin-right: 10px;
+    }
+}
+
+ion-toolbar {
+    --background: #000000;
+    --ion-color-base: #000000 !important;
+ }

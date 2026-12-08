@@ -1,0 +1,161 @@
+.entrega{
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+// @media(min-height: 900px) {
+//     .img-container {
+//         height: 30vh;
+//     }
+//     .img{
+//         height: 100%;
+//     }
+// }  
+
+.img-container {
+    height: 200px;
+}
+.img{
+    height: 100%;
+}
+
+.ubication{
+    cursor: pointer;
+}
+.opcional{
+    font-size: 19px;
+    color: #707070;
+}
+
+.icon-camera{
+    max-width: 35px;
+    max-height: 35px;
+}
+
+ion-content {
+
+    .formulario{
+  
+    max-width: 85vw !important;
+    height: 40vh;
+    margin: auto !important;
+    margin-top: 2vh !important;
+    opacity: 0.9 !important;
+    padding-bottom: 20px;
+    display: flex; 
+    flex-direction: column;
+    padding: 20px;
+    .content-form{
+        z-index: -1;
+    }
+
+    .title{
+        font-size: 54px;
+        color: white;
+    }
+    .div-form{
+        background-color: white;
+        padding: 30px;
+    }
+
+    ion-input{
+        border: 1px solid #707070;
+        height: 40px;
+        margin-bottom: 15px;
+        padding-left: 8px;
+    }
+}
+}
+
+.div-foto{
+    border: 1px solid #707070;
+    display: flex;
+    justify-content: space-between;
+    max-height: 45px;
+    margin-bottom: 21px;
+    p{
+        padding-top: 10px;
+        padding-left: 10px;
+    }
+   
+}
+.boton{
+    font-weight: bold;
+    font-size: 18px;
+    height: 100px;
+    opacity: 1 !important;
+    display: block;
+    margin: auto;
+    width: 30%;
+    margin-top: -40px;
+    font-family: 'bubble' !important;
+    margin-bottom: 50px;
+   
+}
+.option-auth{
+    font-size: 19px;
+    text-align: center;
+    width: 100%;
+    margin: 15px 0px;
+    text-decoration: underline;
+}
+
+.displayCard{
+    display: flex; align-content: center;
+    align-items: center;
+    padding: 12px;
+}
+.logoEdit{
+    height: 35px; 
+    flex-grow: 20;
+    min-height: 35px;
+    min-width: 35px; 
+    margin-left: 5px;
+}
+
+#descripDireccion{
+    font-size: 20px !important;
+}
+.textCard{
+    flex-grow: 80;
+    .enunciado{
+         color: white;
+        font-weight: 800;
+        font-size: 19px !important;
+    }
+    .respuesta{
+        font-size: 26px !important;
+        margin-top: -18px;
+    }
+   
+}
+.comfirm{
+    position: fixed;
+    bottom: 12px;
+    text-align: center;
+    display: block;
+    margin: auto;
+}
+
+ion-card {
+    border-radius: 19px;
+    }
+
+.formasPago{
+    width: 75%; border: 1px solid #707070; display: block; margin: auto; margin-top: 22px;
+}
+
+.itemsContainer{
+    display: flex; flex-direction: row;
+    .itemImg{
+        height: 60px; margin-left: 10px;
+        max-height: 60px; max-width: 60px;
+        border-radius: 10px !important;
+    }
+}
+
+img{
+    border-radius: 10px !important;
+}
+

@@ -1,0 +1,102 @@
+ion-content {
+
+    --background: url(../../../../assets/auth/portada-login.jpg) 0 0/100% 100% no-repeat;
+    font-family: Source !important;
+    font-family: 'Source';
+    .formulario{
+    max-width: 80vw !important;
+    height: 40vh;
+    margin: auto !important;
+    margin-top: 18vh !important;
+    opacity: 0.9 !important;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    --placeholder-color: #3880ff;
+    .content-form{
+        z-index: -1;
+    }
+}
+}
+
+ion-input{
+    color: black;
+}
+
+.button-native{
+    border-radius: 100px !important;
+}
+
+.title{
+    font-size: 54px;
+
+}
+
+
+
+
+.boton{
+    font-weight: bold;
+    font-size: 21px;
+    height: 100px;
+    opacity: 1 !important;
+    display: block;
+    margin: auto;
+    width: 30%;
+    margin-top: -40px;
+    font-family: 'bubble' !important;
+    opacity: 1 !important;
+}
+
+ion-input{
+    border: 1px solid #707070;
+    height: 40px;
+    margin-bottom: 15px;
+    padding-left: 8px;
+}
+
+.div-form{
+    background-color: white;
+    padding: 40px;
+}
+.option-auth{
+    font-size: 19px;
+    text-align: center;
+    width: 100%;
+    margin: 15px 0px;
+    text-decoration: underline;
+}
+
+ion-label{
+    margin-bottom: 15px;
+}
+
+
+
+.formulario{
+  max-width: 700px !important;
+}
+@media (min-width: 950px) {
+  ion-content {
+    --background: url(../../../../assets/auth/portada-login.jpg) center 0/50% 100% no-repeat;
+    font-family: Source !important;
+    font-family: 'Source';
+
+    .formulario {
+      max-width: 80vw !important;
+      height: 40vh;
+      margin: auto !important;
+      margin-top: 18vh !important;
+      opacity: 0.9 !important;
+      padding-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      --placeholder-color: #3880ff;
+      max-width: 450px!important;
+
+      .content-form {
+        z-index: -1;
+      }
+    }
+  }
+}

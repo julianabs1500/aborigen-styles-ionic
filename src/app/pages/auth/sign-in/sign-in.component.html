@@ -1,0 +1,43 @@
+
+<ion-content>
+
+  <div class="formulario"   >
+      <p class="title">Iniciar sesión</p>
+      <div class="content-form" >
+        <form  id="form" [formGroup]="formLogin"  >
+            <div class="div-form">
+
+              <div *ngIf="invalid" class="valid" >
+                *Credenciales incorrectas
+              </div>
+                <ion-label position="floating" style="font-family: Source !important; color: black;" >
+                  email
+                </ion-label>
+                <ion-input formControlName="email" type="text" inputmode="text" required>
+                </ion-input>
+
+
+
+                <ion-label position="floating"  style="color:black">
+                Contraseña
+                </ion-label>
+                <ion-input formControlName="password" type="password" inputmode="password" required></ion-input>
+
+                  <ion-text color="primary" (click)="resgister()">
+                    <p class="option-auth" color="primary">registrarse</p>
+                  </ion-text>
+              </div>
+
+        </form>
+      </div>
+      <div>
+        <ion-fab-button color="tertiary"  [disabled]="!formLogin.valid" (click)="login()" class="boton"  style="z-index: 99;">
+          Entrar
+        </ion-fab-button>
+      </div>
+
+
+  </div>
+
+
+</ion-content>

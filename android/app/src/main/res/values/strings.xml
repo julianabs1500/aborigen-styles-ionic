@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Aborigen</string>
+    <string name="title_activity_main">Aborigen</string>
+    <string name="package_name">com.aborigenstyles</string>
+    <string name="custom_url_scheme">com.aborigenstyles</string>
+</resources>

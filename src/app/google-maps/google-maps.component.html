@@ -1,0 +1,26 @@
+<ion-content>
+  <div class="contenedorMap">
+    <div style="position: absolute; z-index: 1000;">
+      <input 
+      placeholder="Ubicacion de entrega" class="search"
+      id="search"
+      *ngIf="googleMapsService.mapsLoad" ngx-google-places-autocomplete
+      [options]='options'
+      (onAddressChange)="AddressChange($event)"/>
+     </div>
+  <!-- {{ formattedaddress }} -->
+    <div style="height: 100vh; width: 100vw;">
+      <div id="map" #map class="map">
+      </div>
+    </div> 
+    <ion-button class="aceptar expandButton" (click)="aceptar()" color="primary" >
+      <ion-label>Aceptar</ion-label>
+    </ion-button>
+
+
+  </div>
+  <!-- <ion-chip class="miubication" (click)="mylocation()" color="primary" mode="ios" outline="true">
+    <ion-label>Mi ubicacion actual</ion-label>
+    <ion-icon  name="locate"></ion-icon>
+  </ion-chip> -->
+</ion-content>

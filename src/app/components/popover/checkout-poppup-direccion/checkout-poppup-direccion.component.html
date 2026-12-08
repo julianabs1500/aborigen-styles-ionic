@@ -1,0 +1,17 @@
+<ion-content>
+  <form id="form" [formGroup]="formData" >
+    <p class="titleEnunciado">Datos</p>
+    <ion-label class="enunciado">
+      Descripcion de la direccion : 
+    </ion-label>
+    <ion-input class="respuesta" placeholder="bloque, apartamento, descipcion" required formControlName="ubicationDescription" type="text" inputmode="text">
+    </ion-input>
+
+
+  </form>
+
+
+  <ion-button (click)="aceptar()" expand="block" fill="clear" shape="round">
+    Aceptar
+  </ion-button>
+</ion-content>

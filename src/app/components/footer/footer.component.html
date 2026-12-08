@@ -1,0 +1,68 @@
+<ion-footer style="background-color: transparent">
+  <ion-toolbar transparent>
+    <div class="redessociales">
+      <p>Siguenos:</p>
+    </div>
+    <div class="redes">
+      <div (click)="goToLink(urlInstagram)">
+          <img src="../../../assets/footer/instagram.png" alt="">
+          <p>Instagram</p>
+      </div>
+      <div (click)="goToLink(urlTikTok)">
+        <img src="../../../assets/footer/tik-tok.png" alt="">
+        <p>TikTok</p>
+      </div>
+
+    </div>
+    <div class="info">
+      <div>
+        <img src="../../../assets/footer/contraentrega.png" alt="">
+        <p class="title-service">
+          contra entrega
+        </p>
+        <p class="parrafo">
+          Pago contraentrega en la ciudad de Valencia en los productos prediseñados
+        </p>
+      </div>
+
+      <div>
+        <img src="../../../assets/footer/domicio.png" alt="">
+        <p class="title-service">
+          domicilio gratis
+        </p>
+        <p class="parrafo">
+         domicilio gratis por compras superiores a  80€
+        </p>
+      </div>
+
+      <div>
+        <img src="../../../assets/footer/alta-calidad.png" alt="">
+        <p class="title-service">
+          productos garantizados
+        </p>
+        <p class="parrafo">
+         garantia en el 100% de todos los productos
+        </p>
+      </div>
+
+      <div>
+        <img src="../../../assets/footer/servicio-al-cliente.png" alt="">
+        <p class="title-service">
+          servicio al cliente
+        </p>
+        <p class="parrafo">
+         servicio al cliente personalizado
+        </p>
+      </div>
+    </div>
+
+  </ion-toolbar>
+
+</ion-footer>
+<div  class="contact-container">
+  <p class="contactanos">
+    <span>Contactanos:</span><br>
+    <span (click)="goToLink(whatsapp)" class="contacto" style="text-decoration: underline">whatsapp +34 641612226</span><br>
+    <span  class="contacto"> aborigendress@gmail.com</span>
+  </p>
+</div>

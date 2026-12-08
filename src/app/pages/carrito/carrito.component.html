@@ -1,0 +1,31 @@
+<app-header componentName="Carrito"></app-header>
+<ion-content >
+    <div *ngIf="cantidadProd > 0; else vacio">
+
+
+        <div *ngFor="let producto of pedido.productos">
+            <app-item-carrito [productoPedido]=producto ></app-item-carrito>
+        </div>
+        <ion-button class="cleanCart expandButton" (click)="(cleanCart())" expand="block" fill="clear" shape="round">
+            Vaciar carrito
+        </ion-button>
+    </div>
+    <ng-template #vacio>
+        <div (click)="home()" class="voidCart">
+            <img class="imgProduct" src="../../../assets/icons/carrito.svg" alt="">
+             <p>Carrito vacio, Selecciona un producto...</p>
+         </div>
+    </ng-template>
+
+</ion-content  >
+
+<ion-footer *ngIf="cantidadProd > 0">
+    <ion-toolbar>
+        <div class="div-router">
+            <ion-title>Total : {{total |currency:'EUR':'symbol':'1.2-2'}} </ion-title>
+            <div class="comprar" (click)="checkout()" expand="block" fill="clear" shape="round">
+                pedir
+            </div>
+        </div>
+    </ion-toolbar>
+</ion-footer>

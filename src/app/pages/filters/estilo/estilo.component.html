@@ -1,0 +1,35 @@
+<ion-content>
+  <div class="content">
+
+    <!-- diseño -->
+    <ng-container *ngFor="let item of designCollection; let i = index">
+      <ion-card
+        class="seccion"
+        [ngClass]="{'full-width': isOdd(designCollection.length) && i === 0}"
+        (click)="goDesignGarment()"
+      >
+        <p>{{ item.name }}</p>
+        <img
+          [defaultImage]="imgDefault"
+          [lazyLoad]="getImage(item)"
+        />
+      </ion-card>
+    </ng-container>
+
+    <!-- estilos -->
+    <ng-container *ngFor="let item of styles; let i = index">
+      <ion-card
+        class="seccion"
+        [ngClass]="{'full-width': isOdd(styles.length) && i === 0}"
+        (click)="navigate(item)"
+      >
+        <p>{{ item.name }}</p>
+        <img
+          [defaultImage]="imgDefault"
+          [lazyLoad]="getImage(item)"
+        />
+      </ion-card>
+    </ng-container>
+
+  </div>
+</ion-content>

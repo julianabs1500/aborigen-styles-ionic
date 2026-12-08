@@ -1,0 +1,7 @@
+<div class="overflow-auto content">
+  <div  class="categoria" *ngFor="let categoria of categorias" (click)="changeCategory(categoria)" [ngClass]="{select: categoria.name == namecategoty}"  >
+      <img *ngIf="gender == 'mujeres'" class="icon-categoria"  [src]=categoria.mujeres alt="">
+      <img *ngIf="gender == 'hombres'" class="icon-categoria"  [src]=categoria.hombres alt="">
+      <p class="name-categoria"> {{categoria.name}} </p>
+  </div>
+</div>

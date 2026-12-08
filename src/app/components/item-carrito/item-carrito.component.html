@@ -1,0 +1,59 @@
+<ion-card>
+  <ion-grid fixed>
+    <ion-row>
+      <ion-col [routerLink]="['/detailproduct',productoPedido.producto.id]" size="4" class="img-col" >
+        <img class="img-item-carrito"
+        [defaultImage]="imgDefault"
+        [lazyLoad]="productoPedido.producto.productoPersonalizado ? productoPedido.producto.vistasUrl[0] : productoPedido.producto.image[0].url"
+        alt="">
+      </ion-col>
+      <ion-col size="8">
+        <ion-label [routerLink]="['/detailproduct',productoPedido.producto.id]" class="name">{{productoPedido.producto.name}}</ion-label><br>
+        <ng-container
+         *ngFor="let cantidad of productoPedido.cantidad ; index as i">
+         <div class="talla" [routerLink]="['/detailproduct',productoPedido.producto.id]" >
+          <ion-label>Talla:</ion-label>
+          <ion-label>{{cantidad['talla']}}</ion-label>
+         </div>
+
+         <div class="talla" [routerLink]="['/detailproduct',productoPedido.producto.id]" >
+          <ion-label>valor unidad:</ion-label>
+          <ion-label>{{productoPedido['producto']['price']|currency:'EUR':'symbol':'1.2-2' }}</ion-label>
+         </div>
+
+         <div class="talla" [routerLink]="['/detailproduct',productoPedido.producto.id]" >
+          <ion-label *ngIf="productoPedido.producto.colors">Color:</ion-label>
+
+
+          <div *ngIf="productoPedido.producto.productoPersonalizado; else imagenColor"
+               class="color-circle"
+               [ngStyle]="{ 'background-color': cantidad['color'] }">
+          </div>
+
+          <!-- Si NO es personalizado, muestra la imagen del color -->
+          <ng-template #imagenColor>
+            <img class="imgColor" [src]="cantidad['color']" alt="">
+          </ng-template>
+         </div>
+         <ion-label class="cantidad-label" >cantidad:</ion-label>
+          <div class="cantidad">
+            <div class="boton-cantidad" (click)="removeProduct(i)">
+              -
+            </div>
+            <ion-label>{{cantidad['cantidad']}}</ion-label>
+            <div class="boton-cantidad" (click)="addProduct(i)">
+              +
+            </div>
+          </div>
+        </ng-container>
+
+
+
+        <div class="talla" >
+          <ion-label>total producto:</ion-label>
+          <ion-label>{{totalProducto |currency:'EUR':'symbol':'1.2-2' }}</ion-label>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-card>

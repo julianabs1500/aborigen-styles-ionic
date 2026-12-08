@@ -1,0 +1,92 @@
+.img-container {
+    height: 200px;
+}
+.img{
+    height: 100%;
+}
+
+.ubication{
+    cursor: pointer;
+}
+.opcional{
+    font-size: 19px;
+    color: #707070;
+}
+
+.icon-camera{
+    max-width: 35px;
+    max-height: 35px;
+}
+
+ion-content {
+  
+    font-family: Source !important;
+    font-family: 'Source';
+    .formulario{
+  
+    max-width: 85vw !important;
+    height: 40vh;
+    margin: auto !important;
+    margin-top: 2vh !important;
+    opacity: 0.9 !important;
+    padding-bottom: 20px;
+    display: flex; 
+    flex-direction: column;
+    .content-form{
+        z-index: -1;
+    }
+
+    .title{
+        font-size: 54px;
+        color: white;
+    }
+    .div-form{
+        background-color: white;
+        padding: 30px;
+    }
+
+    ion-input{
+        border: 1px solid #707070;
+        height: 40px;
+        margin-bottom: 15px;
+        padding-left: 8px;
+    }
+}
+}
+
+.div-foto{
+    border: 1px solid #707070;
+    display: flex;
+    justify-content: space-between;
+    max-height: 45px;
+    margin-bottom: 21px;
+    p{
+        padding-top: 10px;
+        padding-left: 10px;
+    }
+   
+}
+.boton{
+    font-weight: bold;
+    font-size: 18px;
+    height: 100px;
+    opacity: 1 !important;
+    display: block;
+    margin: auto;
+    width: 30%;
+    margin-top: 40px;
+    font-family: 'bubble' !important;
+    margin-bottom: 50px;
+   
+}
+
+ion-input {
+    padding-left: 8px!important;
+}
+.option-auth{
+    font-size: 19px;
+    text-align: center;
+    width: 100%;
+    margin: 15px 0px;
+    text-decoration: underline;
+}

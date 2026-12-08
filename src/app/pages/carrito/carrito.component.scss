@@ -1,0 +1,37 @@
+.div-router{
+    display: flex;
+    flex-direction: row;
+    ion-title{
+        width: 60%;
+    }
+
+}
+
+.voidCart{
+    position: absolute;
+    width: 80%;
+    top: 17vh; display: block;
+    margin: auto; text-align: center;
+    font-weight: 900; cursor: pointer; left: 10%;
+}
+
+.comprar{
+    border-radius: 8px;
+    background-color: #3880ff;
+    text-align: center;
+    color: white;
+    font-weight: 800;
+    font-size: 25px;
+    width: 45%;
+    margin-right: 10px;
+}
+
+.cleanCart{
+    background-color: #252359;
+    margin-top: 19px;
+    margin-bottom: 30px;
+}
+
+img{
+  max-width: 450px;
+}

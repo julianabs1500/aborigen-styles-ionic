@@ -1,0 +1,806 @@
+// ─── Variables ────────────────────────────────────────────────
+$bg-deep:       #080812;
+$bg-panel:      #0e0e1c;
+$bg-panel-item: #16162a;
+$accent:        #7c3aed;
+$accent-light:  #a78bfa;
+$accent-dim:    rgba(124, 58, 237, 0.25);
+$border-color:  rgba(124, 58, 237, 0.18);
+$text-primary:  #f0eeff;
+$text-muted:    #6b6b8a;
+$panel-width:   76px;
+
+// ─── Altura del panel editor en móvil ─────────────────────────
+// El canvas de Fabric es 420×420 pero lo escalamos con CSS para caber
+// en el espacio disponible. El visor 3D toma el tercio superior.
+$editor-panel-height: 40vh;
+
+// ─── Host / ion-content ───────────────────────────────────────
+:host {
+  display: block;
+}
+
+ion-content {
+  --background: #{$bg-deep};
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+// ─── Panel lateral ────────────────────────────────────────────
+.side-panel {
+  position: fixed;
+  left: 0;
+  top: 56px;
+  width: $panel-width;
+  height: calc(100dvh - 56px);
+  background: $bg-panel;
+  border-right: 0.5px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px 12px;
+  gap: 0;
+  z-index: 200;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: $accent-dim;
+  border: 0.5px solid $border-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.brand-letter {
+  font-size: 18px;
+  font-weight: 700;
+  color: $accent-light;
+  font-family: serif;
+  line-height: 1;
+}
+
+.panel-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.section-label {
+  font-size: 8px;
+  color: $text-muted;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+  text-align: center;
+}
+
+.panel-divider {
+  width: 40px;
+  height: 0.5px;
+  background: $border-color;
+  margin: 2px 0;
+  flex-shrink: 0;
+}
+
+// ─── Puntos de color ──────────────────────────────────────────
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  max-width: 60px;
+}
+
+.color-dot {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  padding: 0;
+  outline: none;
+  flex-shrink: 0;
+
+  &:hover {
+    transform: scale(1.15);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  &.selected {
+    border-color: $accent-light;
+    box-shadow: 0 0 0 2px $accent-dim;
+    transform: scale(1.2);
+  }
+}
+
+.acid-indicator {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $accent-light;
+  border: 1px solid $bg-panel;
+}
+
+// ─── Botones del panel ────────────────────────────────────────
+.panel-btn {
+  width: 56px;
+  min-height: 48px;
+  background: $bg-panel-item;
+  border: 0.5px solid $border-color;
+  border-radius: 10px;
+  padding: 6px 4px;
+  color: #c4c4e0;
+  font-size: 9px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 18px;
+    color: $accent-light;
+  }
+
+  span {
+    line-height: 1.2;
+  }
+
+  &:hover, &:active {
+    background: $accent-dim;
+    border-color: $accent;
+    color: $text-primary;
+  }
+
+  &.danger {
+    border-color: rgba(239, 68, 68, 0.3);
+    ion-icon { color: #f87171; }
+    &:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+    }
+  }
+
+  &.confirm {
+    border-color: rgba(34, 197, 94, 0.3);
+    ion-icon { color: #4ade80; }
+    &:hover {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: #22c55e;
+    }
+  }
+}
+
+// ─── Guía de posición ─────────────────────────────────────────
+.position-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  align-items: center;
+}
+
+.guide-thumb {
+  width: 56px;
+  padding: 5px 4px 4px;
+  background: $bg-panel-item;
+  border: 0.5px solid $border-color;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: background 0.15s, border-color 0.15s;
+  outline: none;
+
+  span {
+    font-size: 8px;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.15s;
+  }
+
+  &.active {
+    background: $accent-dim;
+    border-color: $accent;
+    span { color: $accent-light; }
+    .mini-shirt { opacity: 1; }
+  }
+
+  &:hover:not(.active) {
+    background: rgba(124, 58, 237, 0.1);
+    border-color: rgba(124, 58, 237, 0.4);
+  }
+}
+
+.mini-shirt {
+  position: relative;
+  width: 28px;
+  height: 26px;
+  background: rgba(167, 139, 250, 0.2);
+  border-radius: 3px 3px 2px 2px;
+  border: 0.5px solid rgba(167, 139, 250, 0.4);
+  opacity: 0.6;
+  transition: opacity 0.15s;
+
+  &.back { background: rgba(100, 100, 160, 0.2); }
+  &.side { width: 16px; border-radius: 2px; }
+}
+
+.mini-collar {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 5px;
+  border-radius: 50% 50% 0 0;
+  border: 0.5px solid rgba(167, 139, 250, 0.5);
+  border-bottom: none;
+  background: $bg-panel-item;
+}
+
+.back-collar { width: 8px; height: 3px; }
+
+.mini-sleeve {
+  position: absolute;
+  top: 2px;
+  width: 9px;
+  height: 12px;
+  background: rgba(167, 139, 250, 0.2);
+  border: 0.5px solid rgba(167, 139, 250, 0.3);
+  border-radius: 2px;
+
+  &.left  { left: -8px; border-radius: 3px 0 0 3px; }
+  &.right { right: -8px; border-radius: 0 3px 3px 0; }
+  &.single { left: -10px; width: 10px; }
+}
+
+.mini-stamp {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 10px;
+  background: $accent-dim;
+  border: 0.5px solid $accent;
+  border-radius: 2px;
+}
+
+// ─── Botón Comprar ────────────────────────────────────────────
+.btn-comprar {
+  margin-top: auto;
+  width: 58px;
+  background: $accent;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: background 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+
+  ion-icon { font-size: 18px; }
+  &:hover  { background: #6d28d9; }
+  &:active { transform: scale(0.96); }
+}
+
+// ─── Área principal ───────────────────────────────────────────
+// Contenedor que alberga el visor 3D y el panel editor.
+// En modo normal: sólo el visor ocupa todo el espacio.
+// En modo editor: split vertical — visor arriba, editor abajo.
+.main-area {
+  position: relative;
+  margin-left: $panel-width;
+  width: calc(100vw - #{$panel-width});
+  height: calc(100dvh - 56px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: $bg-deep;
+}
+
+// ─── Visor 3D ─────────────────────────────────────────────────
+.viewer-wrapper {
+  position: relative;
+  flex: 1 1 auto;          // ocupa todo el espacio disponible
+  min-height: 0;           // permite shrink en flexbox
+  overflow: hidden;
+  transition: flex-basis 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // Efecto vignette sutil en los bordes
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(8, 8, 18, 0.6) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // Cuando el editor está abierto, el visor cede espacio al editor
+  .main-area.editor-open & {
+    flex: 0 0 calc(100dvh - 56px - #{$editor-panel-height});
+  }
+}
+
+.threejs-container {
+  width: 100%;
+  height: 100%;
+
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+// ─── Loading ──────────────────────────────────────────────────
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: $bg-deep;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.loader-ring {
+  width: 44px;
+  height: 44px;
+  border: 2px solid $border-color;
+  border-top-color: $accent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loader-text {
+  font-size: 12px;
+  color: $text-muted;
+  letter-spacing: 0.5px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ─── Chip color activo ────────────────────────────────────────
+.color-chip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  background: rgba(14, 14, 28, 0.75);
+  border: 0.5px solid $border-color;
+  border-radius: 20px;
+  padding: 4px 10px 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+}
+
+.chip-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+}
+
+.chip-label {
+  font-size: 10px;
+  color: $text-primary;
+  text-transform: capitalize;
+}
+
+// ─── Hint de interacción ──────────────────────────────────────
+.interaction-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: rgba(14, 14, 28, 0.7);
+  border: 0.5px solid $border-color;
+  border-radius: 20px;
+  padding: 5px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  animation: fadeOut 0.5s ease 3.5s forwards;
+
+  ion-icon {
+    font-size: 14px;
+    color: $accent-light;
+  }
+
+  span {
+    font-size: 10px;
+    color: $text-muted;
+  }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; pointer-events: none; }
+}
+
+// ─── Panel editor (deslizante desde abajo) ────────────────────
+// Reemplaza al antiguo editor-overlay. No cubre el visor 3D.
+.editor-panel {
+  flex: 0 0 $editor-panel-height;
+  min-height: 0;
+  background: $bg-panel;
+  border-top: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.editor-panel-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  overflow-y: auto;   // scroll si los controles de texto desbordan en móvil
+  overflow-x: hidden;
+  padding: 8px 10px;
+  gap: 6px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.editor-header {
+  display: none;          // se oculta en modo landscape para ahorrar espacio
+}
+
+// ─── Toolbar (horizontal en móvil) ───────────────────────────
+.editor-toolbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tool-btn {
+  width: 36px;
+  height: 36px;
+  background: $bg-panel-item;
+  border: 0.5px solid $border-color;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  padding: 0;
+  outline: none;
+
+  ion-icon {
+    font-size: 16px;
+    color: $accent-light;
+  }
+
+  &:hover, &:active {
+    background: $accent-dim;
+    border-color: $accent;
+  }
+
+  &.danger {
+    border-color: rgba(239, 68, 68, 0.3);
+    ion-icon { color: #f87171; }
+    &:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+    }
+  }
+}
+
+// ─── Canvas wrapper ───────────────────────────────────────────
+.fabric-canvas-wrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.2);
+
+  // Fabric redimensiona el canvas al tamaño real del wrapper via
+  // resizeFabricToContainer(). NO escalar con CSS para que las coords
+  // touch/mouse sean 1:1 con el espacio interno de Fabric.
+  // Si hay desbordamiento puntual durante la transición, overflow:hidden lo contiene.
+  canvas {
+    display: block;
+    // Sin width/height CSS forzados — Fabric pone los atributos HTML directamente
+  }
+}
+
+// ─── Acciones (confirmar/cancelar) ────────────────────────────
+.editor-actions-bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+
+  .panel-btn {
+    flex: 1;
+    width: auto;
+    min-height: 38px;
+    flex-direction: row;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    border-radius: 10px;
+    max-width: 130px;
+
+    ion-icon { font-size: 15px; }
+  }
+}
+
+// ─── Responsive: pantallas muy pequeñas ───────────────────────
+@media (max-width: 360px) {
+  .side-panel {
+    width: 64px;
+  }
+
+  .main-area {
+    margin-left: 64px;
+    width: calc(100vw - 64px);
+  }
+
+  .panel-btn,
+  .guide-thumb,
+  .btn-comprar {
+    width: 48px;
+  }
+
+  .color-dot {
+    width: 17px;
+    height: 17px;
+  }
+
+  .editor-actions-bar .panel-btn {
+    width: 50px;
+    min-height: 38px;
+  }
+}
+
+// ─── Controles de texto ───────────────────────────────────────
+.text-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  flex-shrink: 0;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.text-ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.text-ctrl-label {
+  font-size: 8px;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: right;
+}
+
+// ─── Color picker nativo (paleta completa HTML) ──────────────
+.color-picker-label {
+  position: relative;   // ancla el input transparente que cubre todo el label
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+  background: $bg-panel-item;
+  border: 0.5px solid $border-color;
+  border-radius: 8px;
+  padding: 5px 10px;
+  transition: border-color 0.15s, background 0.15s;
+
+  &:hover {
+    border-color: $accent;
+    background: $accent-dim;
+  }
+}
+
+.color-picker-preview {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  flex-shrink: 0;
+  display: block;
+}
+
+.color-picker-text {
+  font-size: 10px;
+  color: $text-muted;
+  font-family: monospace;
+  letter-spacing: 0.5px;
+  flex: 1;
+}
+
+// El input ocupa todo el label; se hace transparente para que
+// el label custom sea lo visible, pero sigue siendo clickeable.
+.color-picker-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+// Tira horizontal de fuentes con scroll
+.font-strip {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  flex: 1;
+  padding-bottom: 2px;
+  align-items: center;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.font-btn {
+  flex-shrink: 0;
+  height: 30px;
+  min-width: 44px;
+  padding: 0 8px;
+  background: $bg-panel-item;
+  border: 0.5px solid $border-color;
+  border-radius: 6px;
+  color: $text-primary;
+  font-size: 14px;  // grande para ver la fuente
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+
+  &:hover {
+    background: rgba(124, 58, 237, 0.12);
+    border-color: rgba(124, 58, 237, 0.5);
+  }
+
+  &.active {
+    background: $accent-dim;
+    border-color: $accent;
+    color: $accent-light;
+  }
+}
+
+// ─── Responsive: tablet / escritorio ─────────────────────────
+// En pantallas anchas el editor aparece como panel lateral derecho
+@media (min-width: 600px) {
+  $editor-panel-width-desktop: 320px;
+  $editor-panel-height: 52vh; // re-declare for scoping
+
+  .main-area {
+    flex-direction: row;  // visor a la izquierda, editor a la derecha
+
+    &.editor-open {
+      .viewer-wrapper {
+        flex: 1 1 auto;
+      }
+    }
+  }
+
+  .editor-panel {
+    flex: 0 0 $editor-panel-width-desktop;
+    border-top: none;
+    border-left: 1px solid $border-color;
+    animation: slideRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes slideRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+  }
+
+  .editor-panel-inner {
+    flex-direction: column;
+    padding: 16px 12px;
+    gap: 12px;
+  }
+
+  .editor-header {
+    display: block;
+    text-align: center;
+
+    h4 {
+      margin: 0;
+      color: $text-primary;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: $text-muted;
+      font-size: 10px;
+    }
+  }
+
+  .editor-toolbar {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .editor-actions-bar {
+    flex-direction: row;
+    margin-top: auto;
+
+    .panel-btn {
+      flex: 1;
+      width: auto;
+      flex-direction: row;
+      gap: 6px;
+      font-size: 11px;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+  <ion-card class="cardProducto">
+    <!-- <ion-icon class="cart" name="cart-outline" ></ion-icon> -->
+  <ion-card-content>
+    <img *ngIf="producto.offer"  class="imgPromo" src="../../../assets/img/promociones.png" alt=""
+    >
+   <img [defaultImage]="imgDefault" [lazyLoad]="imagenDelGenero" [routerLink]="['/desingProduct3d',producto.id]" class="imgProductCard"  alt=""
+    [queryParams]="{ mtlUrl: producto?.mtlUrl, objUrl: producto?.objUrl }">
+    <form [formGroup]="formCantidad">
+
+    </form>
+
+      <div [routerLink]="['/desingProduct3d',producto.id]"
+      [queryParams]="{ mtlUrl: producto?.mtlUrl, objUrl: producto?.objUrl }">
+        <p class="nameProduct">{{producto.name}} </p>
+        <p *ngIf="producto.offer" class="priceBefore">{{producto.priceBefore|currency:'EUR':'symbol':'1.2-2'}}</p>
+        <p class="price">{{producto.price |currency:'EUR':'symbol':'1.2-2'}}</p>
+      </div>
+
+  </ion-card-content>
+  </ion-card>

@@ -1,0 +1,18 @@
+
+  <ion-grid fixed>
+    <ion-row>
+      <ion-col size="4" >
+        <img class="img-item-carrito" [src]=productoPedido.producto.image[0].url alt="">
+      </ion-col>
+      <ion-col size="8">
+        <ion-label>{{productoPedido.producto.name}}</ion-label><br>
+        <ion-label  *ngFor="let item of productoPedido.cantidad">
+        Cantidad : {{item.cantidad}} <br>
+        precio : {{productoPedido.producto.price |currency:'EUR':'symbol':'1.2-2'}} <br>
+        Talla : {{item.talla}}  <br>
+
+       <span *ngIf="item.color" >Color : <img class="imgColor" [src]="item.color" alt=""> </span>  <br>  <br>
+        </ion-label><br>
+      </ion-col>
+    </ion-row>
+  </ion-grid>

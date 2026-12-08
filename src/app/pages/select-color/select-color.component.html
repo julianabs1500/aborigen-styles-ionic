@@ -1,0 +1,61 @@
+<app-header componentName="Tienda"></app-header>
+<ion-content>
+  <div class="colors-bnts" style="display: flex; flex-direction: column; position: absolute; bottom: 10px; left: 10px;">
+    <button *ngFor="let color of colors" aria-label="Color" (click)="colorCb(color.color)" class="boton-color" [ngStyle]="{'background-color': color.color}">
+    </button>
+  </div>
+
+  <div class="position-controls">
+    <div class="position-title">Posición</div>
+    <div class="position-row">
+      <div class="axis">
+        <span>X:</span>
+        <ion-button (touchstart)="startAdjustPosition('x', 0.5)" (touchend)="stopAdjust()" fill="clear" shape="round">
+          <ion-icon name="caret-up-circle-outline"></ion-icon>
+        </ion-button>
+        <ion-button (touchstart)="startAdjustPosition('x', -0.5)" (touchend)="stopAdjust()" fill="clear" shape="round">
+          <ion-icon name="caret-down-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="axis">
+        <span>Y:</span>
+        <ion-button (touchstart)="startAdjustPosition('y', 0.5)" (touchend)="stopAdjust()" fill="clear" shape="round">
+          <ion-icon name="caret-up-circle-outline"></ion-icon>
+        </ion-button>
+        <ion-button (touchstart)="startAdjustPosition('y', -0.5)" (touchend)="stopAdjust()" fill="clear" shape="round">
+          <ion-icon name="caret-down-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="axis">
+        <span>Z:</span>
+        <ion-button (touchstart)="startAdjustPosition('z', 0.5)" (touchend)="stopAdjust()" fill="clear" shape="round">
+          <ion-icon name="caret-up-circle-outline"></ion-icon>
+        </ion-button>
+        <ion-button (touchstart)="startAdjustPosition('z', -0.5)" (touchend)="stopAdjust()" fill="clear" shape="round">
+          <ion-icon name="caret-down-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-tamano">
+    <label for="size">Tamaño:</label>
+    <ion-button (mousedown)="startAdjustSize(-0.1)" (touchstart)="startAdjustSize(-0.1)" (mouseup)="stopAdjust()" (touchend)="stopAdjust()" fill="clear" shape="round">
+      <ion-icon name="remove-circle-outline"></ion-icon>
+    </ion-button>
+    <ion-button (mousedown)="startAdjustSize(0.1)" (touchstart)="startAdjustSize(0.1)" (mouseup)="stopAdjust()" (touchend)="stopAdjust()" fill="clear" shape="round">
+      <ion-icon name="add-circle-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div>
+    <ion-button (click)="addStickerFromFile()" expand="block" fill="clear" shape="round" class="footer-button">
+      Agregar estampado
+    </ion-button>
+    <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;" />
+  </div>
+
+  <div #canvasContainer id="canvasContainer" style="height: 500px;"></div>
+</ion-content>

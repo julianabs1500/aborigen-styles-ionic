@@ -1,0 +1,64 @@
+.redes{
+    
+    display: flex;
+    flex-direction: row;
+    justify-content:space-evenly;
+    text-align: center;
+    img{
+        max-height: 35px;
+    }
+
+}
+.redessociales{
+    margin-top: 5vh;
+    text-align: center;
+    font-weight: bold;
+}
+
+.info{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    div{
+        width: 50%;
+        padding: 17px;
+        text-align: center;
+
+    }
+    .title-service{
+        font-weight: 800;
+    }
+    img{
+        height: 60px;
+    }
+    .parrafo{
+        font-size: 20px !important;
+    }
+}
+
+
+.contactanos{
+     background-color:#0000 !important;
+     padding: 0px 15px;
+     text-align: center;
+}
+.contacto{
+    font-size: 18px!important;
+}
+
+.contact-container{
+    background-color: black;
+    color: white;
+    padding: 8px 0px;
+}
+
+img{
+    filter: brightness(0) saturate(100%) invert(51%) sepia(97%) saturate(4710%) hue-rotate(210deg) brightness(109%) contrast(101%);
+}
+
+ion-footer {
+	ion-toolbar {
+		border-radius: 40px 40px 0 0;
+		overflow: hidden;
+	}
+}

@@ -1,0 +1,38 @@
+ion-button{
+    display: block;
+    margin: auto;
+    font-size: 17px;
+    width: 100%!important;
+}
+p{
+    font-size: 19px;
+    text-align: center;
+  
+    margin-top: 10px;
+}
+.price{
+    margin-top: -6px;
+}
+
+.selecSize{
+    display: none;
+}
+.priceBefore{
+    margin-top: -6px;
+    font-size: 22px;
+    text-decoration:line-through;
+    color: red;
+}
+.imgProductCard{
+    border-radius: 12px;
+    margin-bottom: 5px;
+}
+
+
+ion-card {
+    border-radius: 17px;
+    }
+
+.imgPromo{
+    filter: brightness(0) saturate(100%) invert(59%) sepia(82%) saturate(5602%) hue-rotate(207deg) brightness(104%) contrast(101%);
+}

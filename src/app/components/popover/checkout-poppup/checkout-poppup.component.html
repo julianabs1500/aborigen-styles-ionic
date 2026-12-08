@@ -1,0 +1,22 @@
+<ion-content>
+  <form id="form" [formGroup]="formData" >
+    <p class="titleEnunciado">Datos</p>
+    <ion-label class="enunciado">
+      Nombre : 
+    </ion-label>
+    <ion-input class="respuesta" required formControlName="nombre" type="text" inputmode="text">
+    </ion-input>
+
+    <ion-label class="enunciado">
+      Celular : 
+    </ion-label>
+    <ion-input class="respuesta" required formControlName="celular" type="text" inputmode="text">
+    </ion-input>
+
+  </form>
+
+
+  <ion-button (click)="aceptar()" expand="block" fill="clear" shape="round">
+    Aceptar
+  </ion-button>
+</ion-content>

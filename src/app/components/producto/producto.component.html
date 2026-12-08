@@ -1,0 +1,27 @@
+<ion-card class="cardProducto">
+    <!-- <ion-icon class="cart" name="cart-outline" ></ion-icon> -->
+  <ion-card-content>
+     <img *ngIf="producto.offer"  class="imgPromo" src="../../../assets/img/promociones.png" alt="">
+     <img [defaultImage]="imgDefault" [lazyLoad]="imagenDelGenero" [routerLink]="['/detailproduct', genero, producto.id]" class="imgProductCard"  alt="">
+     <form [formGroup]="formCantidad">
+     <ion-item  lines="none" style="font-size: 17px;">
+      <ion-label>Talla:</ion-label>
+      <ion-select  interface="action-sheet" placeholder="seleccione"  formControlName="talla"  cancelText="Cancelar"  >
+        <ion-select-option    *ngFor="let size of producto.sizes" [value]="size"   >{{size}}</ion-select-option>
+      </ion-select>
+      </ion-item>
+    </form>
+
+      <div [routerLink]="['/detailproduct', genero, producto.id]">
+        <p style="color: white; font-weight: bold;">{{producto.name}} </p>
+        <p *ngIf="producto.offer" class="priceBefore">{{producto.priceBefore|currency:'EUR':'symbol':'1.2-2' }}</p>
+        <p class="price">{{producto.price |currency:'EUR':'symbol':'1.2-2' }}</p>
+      </div>
+      <ion-button (click)="addProduct()"  fill="outline" >
+
+        <ion-icon  name="cart-outline"></ion-icon>&nbsp;
+        Agregar</ion-button>
+
+
+  </ion-card-content>
+</ion-card>

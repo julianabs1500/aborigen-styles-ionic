@@ -1,0 +1,51 @@
+<app-header componentName="Historial de pedidos"></app-header>
+<ion-content>
+<!-- Default Segment -->
+<ion-segment (ionChange)="segmentChanged($event)" value="nuevos">
+  <ion-segment-button value="nuevos">
+    <ion-label>En proceso</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="entregados">
+    <ion-label>Entregados</ion-label>
+  </ion-segment-button>
+</ion-segment>
+<div *ngIf="nuevos">
+  <ion-card *ngFor="let pedido of pedidos">
+    <p class="fecha">
+      {{pedido.fecha['seconds']*1000 | date }}
+    </p>
+
+    <app-item-pedidos *ngFor="let producto of pedido['productos']" [productoPedido]=producto >
+
+    </app-item-pedidos>
+
+    <p class="precioTotal" >
+      Total : {{pedido.precioTotal |currency:'EUR':'symbol':'1.2-2'}}
+    </p>
+  </ion-card>
+</div>
+<div *ngIf="!nuevos">
+  <ion-card *ngFor="let pedido of pedidosEntregados">
+    <p class="fecha">
+      {{pedido.fecha['seconds']*1000 | date }}
+    </p>
+    <app-item-pedidos *ngFor="let producto of pedido['productos']" [productoPedido]=producto >
+    </app-item-pedidos>
+    <p class="precioTotal" >
+      Total : {{pedido.precioTotal |currency:'EUR':'symbol':'1.2-2'}}
+    </p>
+  </ion-card>
+</div>
+
+<!-- <ion-infinite-scroll [disabled]="disablescroll"
+threshold="10px" (ionInfinite)="loadmost()">
+ <ion-infinite-scroll-content
+   loadingSpinner="crescent">
+ </ion-infinite-scroll-content>
+</ion-infinite-scroll> -->
+
+<!-- <ion-button (click)="loadmost()" expand="block" fill="clear" shape="round">
+  Cargar mas
+</ion-button> -->
+
+</ion-content>

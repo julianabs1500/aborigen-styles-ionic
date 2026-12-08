@@ -1,0 +1,27 @@
+<ion-menu-toggle *ngFor="let item of menuItems">
+<ion-item
+  button
+  detail
+  *ngIf="!item.show || item.show()"
+  [routerLink]="item.link || null"
+  (click)="item.action ? item.action() : null"
+>
+
+    <!-- Icono SVG personalizado -->
+    <ion-icon
+      *ngIf="item.icon.includes('.svg')"
+      slot="start"
+      [src]="'../../../assets/icons/' + item.icon"
+    ></ion-icon>
+
+    <!-- Icono Ionic -->
+    <ion-icon
+      *ngIf="!item.icon.includes('.svg')"
+      class="imgPrimaryColor"
+      slot="start"
+      [name]="item.icon"
+    ></ion-icon>
+
+    <ion-label>{{ item.title }}</ion-label>
+  </ion-item>
+</ion-menu-toggle>

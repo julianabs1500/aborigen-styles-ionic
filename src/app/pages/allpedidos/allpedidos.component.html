@@ -1,0 +1,71 @@
+<app-header componentName="Pedidos"></app-header>
+<ion-content>
+<!-- Default Segment -->
+<ion-segment (ionChange)="segmentChanged($event)" value="nuevos">
+  <ion-segment-button value="nuevos">
+    <ion-label>Nuevos</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="entregados">
+    <ion-label>Entregados</ion-label>
+  </ion-segment-button>
+</ion-segment>
+  <div *ngIf="nuevos">
+    <ion-card *ngFor="let pedido of pedidos" style="padding-left: 20px;" >
+      <p class="fecha">
+        {{pedido.fecha['seconds']*1000 | date }}
+      </p>
+
+      <ion-item lines="none" style="font-size: 19px;">
+        <ion-label>Estado:</ion-label>
+
+        <ion-select  [value]="pedido.estado" (ionChange)="cambiarEstado(pedido, $event)"  interface="popover" placeholder="En revision" cancelText="Cancelar" >
+          <ion-select-option  *ngFor="let estado of estados" [value]="estado" >{{estado}}</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <p class="cliente">
+         cliente : {{pedido.cliente.name}} <br>
+         email : {{pedido.cliente.email}} <br>
+         direccion : {{pedido.cliente.ubication}} <br>
+         <span>
+          ubi descripcion : {{pedido.cliente.ubicationDescription}}
+         </span> <br>
+      </p>
+
+      <app-item-pedidos *ngFor="let producto of pedido['productos']" [productoPedido]=producto >
+      </app-item-pedidos>
+
+      <p class="precioTotal" >
+        Total : {{pedido.precioTotal |currency:'EUR':'symbol':'1.2-2' }}
+      </p>
+  </ion-card>
+
+  </div>
+
+  <div *ngIf="!nuevos">
+     <ion-card *ngFor="let pedido of pedidosEntregados" style="padding-left: 20px;" >
+      <p class="fecha">
+        {{pedido.fecha['seconds']*1000 | date }}
+      </p>
+
+      <p class="cliente">
+         cliente : {{pedido.cliente.name}} <br>
+         email : {{pedido.cliente.email}} <br>
+         direccion : {{pedido.cliente.ubication}} <br>
+         <span>
+          ubi descripcion : {{pedido.cliente.ubicationDescription}}
+         </span> <br>
+      </p>
+
+      <app-item-pedidos *ngFor="let producto of pedido['productos']" [productoPedido]=producto >
+      </app-item-pedidos>
+
+      <p class="precioTotal" >
+        Total : {{pedido.precioTotal |currency:'EUR':'symbol':'1.2-2'}}
+      </p>
+  </ion-card>
+  </div>
+
+  <ion-button (click)="loadmost()" expand="block" fill="clear" shape="round">
+    Cargar mas
+  </ion-button>
+</ion-content>

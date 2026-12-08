@@ -1,0 +1,21 @@
+
+<ion-content>
+  <div class="container-img">
+     <img  (click)="back()" class="back" src="../../../assets/icons/cancelLogo.svg" alt="">
+    <swiper 
+    [config]="config"
+    [zoom]="true"
+    >
+      <ng-template swiperSlide>
+        <div class="zoom">
+           <img  id="scene" [src]="img" alt="">
+        </div>
+       
+      </ng-template>
+      
+      
+    </swiper>
+      
+  </div>
+ 
+</ion-content>

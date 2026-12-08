@@ -1,0 +1,52 @@
+<app-header componentName="Tienda"></app-header>
+<ion-content style="display: flex;  ">
+
+  <!-- Search  -->
+  <div class="filter" >
+    <ion-searchbar #q
+    (ionChange)="resetSearch($event)"
+    (keyup.enter)="search(q.value)"
+    mode="ios"
+    placeholder="buscar"></ion-searchbar>
+  <!-- Categorias -->
+
+
+  <!-- <app-slide-categorias [namecategoty]="category" [gender]="gender" class="fondo" (category)="filterCateogry($event)" ></app-slide-categorias>
+   -->
+
+  <div [formGroup]="formFilter">
+    <ion-item lines="none" style="font-size: 19px;">
+      <ion-label>Ordenar por:</ion-label>
+      <ion-select formControlName="filter" interface="action-sheet" placeholder="Ultimos" cancelText="Cancelar">
+        <ion-select-option *ngFor="let filter of filters" [value]="filter" >{{filter.name}}</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </div>
+  </div>
+  <!-- Productos -->
+  <ion-grid class="productos" >
+    <ion-row>
+      <!-- <ion-col size="12">
+        <app-slide-promociones></app-slide-promociones>
+      </ion-col> -->
+    </ion-row>
+      <ion-row  >
+          <ion-col *ngFor="let producto of productos" size="6">
+              <app-producto3d style="border-radius: 20px;" [producto]=producto   ></app-producto3d>
+          </ion-col>
+      </ion-row>
+  </ion-grid>
+
+  <!-- <button (click)="cargarMAs()" >cargar</button> -->
+
+ <br>
+<ion-infinite-scroll [disabled]="disablescroll"
+ threshold="10px" (ionInfinite)="cargarMAs()">
+  <ion-infinite-scroll-content
+    loadingSpinner="crescent">
+  </ion-infinite-scroll-content>
+</ion-infinite-scroll>
+
+<app-footer *ngIf="disablescroll"></app-footer>
+
+</ion-content>

@@ -1,0 +1,272 @@
+<form id="form" [formGroup]="formProduct">
+  <img [src]="newImage" alt="">
+
+  <!-- ──────────────────────────────────────────────────────────────
+       SUBIR NUEVAS IMÁGENES (con género asignado)
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item>
+    <ion-label>Género de la foto:</ion-label>
+    <ion-select
+      [value]="pendingImgGender"
+      (ionChange)="pendingImgGender = $event.detail.value"
+      interface="action-sheet"
+       [multiple]="true"
+      cancelText="Cancelar">
+      <ion-select-option value="hombre">Hombre</ion-select-option>
+      <ion-select-option value="mujer">Mujer</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Subir imagen</ion-label>
+    <ion-buttons slot="end">
+      <ion-button>
+        <label for="file">
+          <ion-icon slot="icon-only" name="images"></ion-icon>
+        </label>
+        <input
+          required
+          (change)="newImg($event)"
+          id="file"
+          style="display: none;"
+          type="file"
+          accept="image/*">
+      </ion-button>
+    </ion-buttons>
+    <div class="valid" *ngIf="image.invalid && (image.dirty || image.touched)">
+      *Sube al menos una imagen del producto
+    </div>
+  </ion-item>
+
+  <!-- Preview de imágenes pendientes de subir -->
+  <div *ngFor="let preview of arrayImagenesPreview; let i = index" style="padding: 8px;">
+    <p (click)="deletePreviewImg(i)" style="text-align: end; cursor: pointer; color: red;">✕ Eliminar</p>
+    <img [src]="preview.src" alt="" style="max-width: 120px; border-radius: 8px;">
+    <ion-item>
+      <ion-label>Género:</ion-label>
+      <ion-select
+        [value]="preview.gender"
+        (ionChange)="changePreviewGender(i, $event.detail.value)"
+        [multiple]="true"
+        interface="action-sheet"
+        cancelText="Cancelar">
+        <ion-select-option value="hombre">Hombre</ion-select-option>
+        <ion-select-option value="mujer">Mujer</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </div>
+
+  <!-- Imágenes ya guardadas en Firebase -->
+  <ion-item *ngIf="producto != undefined && producto['image']?.length > 0">
+    <ion-label position="floating">Imágenes guardadas</ion-label><br>
+    <div *ngFor="let img of producto['image']; let i = index" style="padding: 8px 0;">
+      <ion-icon
+        (click)="removeImg(img, i)"
+        style="cursor: pointer;"
+        slot="end"
+        src="../../../assets/icons/cancel.svg">
+      </ion-icon>
+      <img [src]="img.url" alt="" style="max-width: 120px; border-radius: 8px; display: block;">
+      <ion-item>
+        <ion-label>Género:</ion-label>
+        <ion-select
+          [value]="img.gender || 'unisex'"
+          (ionChange)="changeStoredImgGender(i, $event.detail.value)"
+          interface="action-sheet"
+          [multiple]="true"
+          cancelText="Cancelar">
+          <ion-select-option value="hombre">Hombre</ion-select-option>
+          <ion-select-option value="mujer">Mujer</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <hr>
+    </div>
+  </ion-item>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       NOMBRE
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item>
+    <ion-label position="floating">Nombre</ion-label>
+    <ion-input required formControlName="name" type="text" inputmode="text"></ion-input>
+    <div class="valid" *ngIf="name.invalid && (name.dirty || name.touched)">
+      *Indica el nombre
+    </div>
+  </ion-item>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       OFERTA
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item>
+    <ion-label>Oferta</ion-label>
+    <ion-toggle formControlName="offer"></ion-toggle>
+  </ion-item>
+
+  <ion-item *ngIf="formProduct.controls['offer'].value">
+    <ion-label position="floating">Precio antes</ion-label>
+    <ion-input formControlName="priceBefore" type="number" inputmode="numeric"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Precio</ion-label>
+    <ion-input formControlName="price" type="number" inputmode="numeric" required></ion-input>
+    <div class="valid" *ngIf="price.invalid && (price.dirty || price.touched)">
+      *Indica el precio
+    </div>
+  </ion-item>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       COLORES
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item>
+    <ion-label>Multi color</ion-label>
+    <ion-toggle formControlName="colors"></ion-toggle>
+  </ion-item>
+
+  <div *ngIf="formProduct.get('colors')?.value">
+    <div formArrayName="availableColors">
+      <div *ngFor="let colorCtrl of availableColors.controls; let i = index">
+        <ion-item>
+          <ion-input [formControlName]="i" style="color: white !important;"></ion-input>
+          <ion-button fill="clear" color="danger" (click)="removeColor(i)">
+            <ion-icon name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+    </div>
+    <ion-item>
+      <ion-label position="stacked">Selecciona un color</ion-label><br>
+      <input type="color" [value]="selectedColor" (change)="onColorChange($event)" />
+    </ion-item>
+    <br>
+    <ion-button expand="block" (click)="addColor()">Agregar color</ion-button>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       GÉNERO (✅ ahora multiselect)
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item>
+    <ion-label>Género:</ion-label>
+    <ion-select
+      formControlName="gender"
+      interface="action-sheet"
+      [multiple]="true"
+      placeholder="Selecciona género(s)"
+      cancelText="Cancelar">
+      <ion-select-option *ngFor="let g of generos" [value]="g.name">{{ g.name }}</ion-select-option>
+    </ion-select>
+    <div class="valid" *ngIf="gender.invalid && (gender.dirty || gender.touched)">
+      *Indica el género
+    </div>
+  </ion-item>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       ESTILO
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item lines="none">
+    <ion-label>Estilo:</ion-label>
+    <ion-select
+      formControlName="style"
+      interface="action-sheet"
+      [multiple]="true"
+      placeholder="Selecciona estilo(s)"
+      cancelText="Cancelar">
+      <ion-select-option *ngFor="let s of styles" [value]="s.name">{{ s.name }}</ion-select-option>
+    </ion-select>
+    <div class="valid" *ngIf="style.invalid && (style.dirty || style.touched)">
+      *Indica el estilo
+    </div>
+  </ion-item>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       CAMPOS 3D
+  ─────────────────────────────────────────────────────────────── -->
+  <ng-container *ngIf="mostrarCampos3D">
+    <ion-item>
+      <ion-label>Imagen Molde</ion-label>
+      <ion-button>
+        <label for="moldeImgInput">
+          <ion-icon slot="icon-only" name="cloud-upload"></ion-icon>
+        </label>
+        <input id="moldeImgInput" type="file" accept="image/*" (change)="uploadMoldeImg($event)" hidden />
+      </ion-button>
+    </ion-item>
+    <img *ngIf="moldeImgPreview" [src]="moldeImgPreview" style="max-width: 100px; margin-top: 10px;">
+
+    <ion-item>
+      <ion-label>Modelo 3D</ion-label>
+      <ion-button>
+        <label for="objUrl">
+          <ion-icon slot="icon-only" name="cloud-upload"></ion-icon>
+        </label>
+        <input id="objUrl" type="file" (change)="uploadobjUrl($event)" accept=".glb,.gltf,.obj" hidden />
+      </ion-button>
+      <div *ngIf="objUrlPreview">
+        <p>Modelo: {{ objUrlName }}</p>
+      </div>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Material 3D</ion-label>
+      <ion-button>
+        <label for="mtlUrl">
+          <ion-icon slot="icon-only" name="cloud-upload"></ion-icon>
+        </label>
+        <input id="mtlUrl" type="file" (change)="uploadmtlUrl($event)" accept=".mtl,.json" hidden />
+      </ion-button>
+      <div *ngIf="mtlUrlPreview">
+        <p>Material: {{ mtlUrlName }}</p>
+      </div>
+    </ion-item>
+  </ng-container>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       CATEGORÍA
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item>
+    <ion-label>Categoría:</ion-label>
+    <ion-select
+      formControlName="category"
+      interface="action-sheet"
+      placeholder="Selecciona categoría"
+      cancelText="Cancelar">
+      <ion-select-option *ngFor="let c of categorias" [value]="c.name">{{ c.name }}</ion-select-option>
+    </ion-select>
+    <div class="valid" *ngIf="category.invalid && (category.dirty || category.touched)">
+      *Indica la categoría
+    </div>
+  </ion-item>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       TALLA
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item lines="none">
+    <ion-label>Talla:</ion-label>
+    <ion-select formControlName="sizes" placeholder="Tallas" [multiple]="true" cancelText="Cancelar">
+      <ion-select-option *ngFor="let size of sizes" [value]="size['size']">{{ size['size'] }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <!-- ──────────────────────────────────────────────────────────────
+       DESCRIPCIÓN & PROVEEDOR
+  ─────────────────────────────────────────────────────────────── -->
+  <ion-item>
+    <ion-label position="floating">Descripción</ion-label>
+    <ion-textarea formControlName="description" type="text" inputmode="text"></ion-textarea>
+    <div class="valid" *ngIf="description.invalid && (description.dirty || description.touched)">
+      *Agrega una descripción
+    </div>
+  </ion-item>
+
+
+
+  <br>
+  <div class="buttons">
+    <div>
+      <ion-button (click)="saveProduct()" class="button">Guardar</ion-button>
+    </div>
+    <div>
+      <ion-button color="danger" (click)="dismissClick()" class="button">Cancelar</ion-button>
+    </div>
+  </div>
+</form>

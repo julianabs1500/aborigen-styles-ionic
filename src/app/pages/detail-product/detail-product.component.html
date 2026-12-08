@@ -1,0 +1,189 @@
+<app-header *ngIf="product['name']" componentName={{product.name}}></app-header>
+<ion-content *ngIf="product['image']" class="details">
+
+  <img (click)="back()" class="back" src="../../../assets/icons/cancelLogo.svg" alt="" style="height: 80px; width: 80px;">
+
+  <!-- ── Swiper principal ─────────────────────────────────────────── -->
+  <swiper
+    (swiper)="setSwiperInstance($event)"
+    style="--swiper-navigation-color: #252359;--swiper-pagination-color: #fff"
+    [loop]="true"
+    [spaceBetween]="10"
+    [navigation]="true"
+    [thumbs]="{ swiper: thumbsSwiper }"
+    class="mySwiper2">
+
+    <ng-template *ngFor="let img of imagenesDelGenero" swiperSlide>
+      <img
+        *ngIf="img?.url"
+        class="imgDetail"
+        (click)="imgDetail(img.url)"
+        [src]="img.url" />
+    </ng-template>
+
+  </swiper>
+  <br>
+
+  <!-- ── Swiper thumbnails ────────────────────────────────────────── -->
+  <h1 *ngIf="product.colors" style="margin-left: 10px;">Selecciona el color</h1>
+  <swiper
+    style="margin-left: 10px;"
+    (swiper)="thumbsSwiper = $event"
+    [loop]="true"
+    [spaceBetween]="10"
+    [slidesPerView]="4"
+    [freeMode]="true"
+    [watchSlidesProgress]="true"
+    class="mySwiper">
+
+    <ng-template *ngFor="let img of imagenesDelGenero" swiperSlide>
+      <img
+        *ngIf="img?.url"
+        (click)="slectColor(img)"
+        [ngClass]="{ selector: img.url == url }"
+        style="border-radius: 12px; max-height: 88px;"
+        [src]="img.url" />
+    </ng-template>
+
+  </swiper>
+
+  <!-- ── Descripción ─────────────────────────────────────────────── -->
+  <div class="container-descrip">
+    <ion-card class="cardDescription">
+      <h1 class="price">
+        <span style="font-size: 23px;" class="price-before" *ngIf="product['priceBefore']">
+          {{ product['priceBefore'] | currency:'EUR':'symbol':'1.2-2' }}
+        </span><br>
+        {{ product['price'] | currency:'EUR':'symbol':'1.2-2' }}
+      </h1>
+      <p class="description">{{ product['description'] }}</p>
+    </ion-card>
+
+    <!-- ── Formulario cantidad / talla / color ──────────────────── -->
+    <div [formGroup]="formCantidad">
+      <ng-container formArrayName="cant">
+        <ng-container *ngFor="let cantidad of cant.controls; index as i">
+          <div [formGroupName]="i">
+
+            <ion-icon
+              *ngIf="cant.controls.length > 1"
+              name="trash-outline"
+              class="delete"
+              (click)="deleteCant(i)">
+            </ion-icon><br>
+
+            <!-- Talla -->
+            <div *ngIf="product.sizes">
+              <ion-item lines="none" style="font-size: 18px;">
+                <ion-label>Talla:</ion-label>
+                <ion-select
+                  interface="action-sheet"
+                  placeholder="Xl"
+                  formControlName="talla"
+                  cancelText="Cancelar">
+                  <ion-select-option *ngFor="let size of product.sizes" [value]="size">
+                    {{ size }}
+                  </ion-select-option>
+                </ion-select>
+              </ion-item>
+            </div>
+
+            <!-- Cantidad -->
+            <div class="container-cantidad">
+              <ion-label>cantidad:</ion-label>
+              <div class="cantidad">
+                <div class="boton-cantidad" (click)="subtraction(i)">-</div>
+                <div>
+                  <ion-input
+                    type="number"
+                    class="cantidad-input"
+                    placeholder="1"
+                    formControlName="cantidad"
+                    [value]="cantidad">
+                  </ion-input>
+                </div>
+                <div class="boton-cantidad" (click)="add(i)">+</div>
+              </div>
+            </div>
+
+            <!-- Color seleccionado -->
+            <div class="container-cantidad" *ngIf="product.colors">
+              <ion-label>Color:</ion-label><br>
+              <img
+                class="imgColorProduct"
+                [src]="formCantidad.get('cant').value[i]['color']"
+                alt="">
+            </div>
+
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+
+    <ion-button
+      *ngIf="product.sizes.length > 1 || product.colors"
+      class="addSize"
+      (click)="addForm()"
+      expand="block"
+      fill="clear"
+      shape="round">
+      {{ textButton }}
+    </ion-button>
+
+    <ion-button
+      class="comprar"
+      (click)="comprar()"
+      expand="block"
+      fill="clear"
+      shape="round">
+      Comprar
+    </ion-button>
+
+    <div><br>
+      <span class="domicilio">Domicilio gratis por compras superiores a 80€</span><br>
+      <form [formGroup]="formComent">
+        <div class="containterInput">
+          <ion-textarea
+            placeholder="Ingresa tu comentario aqui"
+            class="input-comentarios"
+            formControlName="coment"
+            name="coment">
+          </ion-textarea>
+        </div>
+        <ion-button
+          class="boton-comentar"
+          (click)="coment()"
+          expand="block"
+          fill="clear"
+          shape="round">
+          comentar
+        </ion-button>
+      </form>
+    </div>
+
+    <div>
+      <span *ngIf="coments.length > 0" class="comentarios-title">comentarios del producto:</span>
+      <div *ngFor="let coment of coments" class="coment-container">
+        <ion-label>
+          <span class="coment-autor">{{ coment.autor }}</span><br>
+          <span>{{ coment.comentario }}</span>
+        </ion-label><br>
+        <p class="coment-fecha"><br>
+          {{ coment.fecha['seconds'] * 1000 | date:'medium' }}
+        </p>
+      </div>
+
+      <ion-item width="100%">
+        <ion-infinite-scroll
+          [disabled]="disablescroll"
+          threshold="50px"
+          (ionInfinite)="loadComents()">
+          <ion-infinite-scroll-content loadingSpinner="crescent">
+          </ion-infinite-scroll-content>
+        </ion-infinite-scroll>
+      </ion-item>
+    </div>
+
+  </div>
+  <br>
+</ion-content>

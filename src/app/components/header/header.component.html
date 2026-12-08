@@ -1,0 +1,17 @@
+<ion-header >
+  <ion-toolbar color="negro">
+    <ion-title class="colorPrimary">
+      {{componentName}}
+    </ion-title>
+    <ion-buttons slot="start">
+     <ion-menu-button  class="imgPrimaryColor"></ion-menu-button>
+    </ion-buttons>
+    hola
+    <ion-buttons slot="end" routerLink="/carrito" >
+      <div class="container-cart">
+        <div *ngIf="cantidadProd > 0" class="circle">{{cantidadProd}}</div>
+        <ion-icon   slot="icon-only" src="../../../assets/icons/carrito.svg"></ion-icon>
+      </div>
+     </ion-buttons>
+  </ion-toolbar>
+</ion-header>

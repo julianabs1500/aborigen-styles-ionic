@@ -1,0 +1,260 @@
+<app-header componentName="Diseñador"></app-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- ─── Panel lateral ─────────────────────────────────────── -->
+  <div class="side-panel">
+
+    <div class="brand-mark">
+      <span class="brand-letter">A</span>
+    </div>
+
+    <!-- COLOR -->
+    <div class="panel-section">
+      <span class="section-label">Color</span>
+      <div class="color-grid">
+        <button
+          *ngFor="let c of colors"
+          class="color-dot"
+          [class.selected]="c.color === color"
+          [attr.aria-label]="c.display || c.color"
+          [ngStyle]="{'background-color': c.color}"
+          (click)="cambiarColor(c.color, c.type)">
+          <span *ngIf="c.type === 'acid'" class="acid-indicator"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-divider"></div>
+
+    <!-- DISEÑO -->
+    <div class="panel-section">
+      <span class="section-label">Diseño</span>
+
+      <input
+        style="display: none;"
+        type="file"
+        accept="image/*"
+        id="fileInput"
+        (change)="onFileSelected($event)">
+
+      <label for="fileInput" class="panel-btn">
+        <ion-icon name="image-outline"></ion-icon>
+        <span>Imagen</span>
+      </label>
+
+      <button class="panel-btn" (click)="abrirModalTexto()">
+        <ion-icon name="text-outline"></ion-icon>
+        <span>Texto</span>
+      </button>
+    </div>
+
+    <div class="panel-divider"></div>
+
+    <!-- VISTA -->
+    <div class="panel-section">
+      <span class="section-label">Vista</span>
+      <div class="position-guide">
+        <button
+          class="guide-thumb"
+          [class.active]="vistaActiva === 'frente'"
+          (click)="setVista('frente')">
+          <div class="mini-shirt">
+            <div class="mini-collar"></div>
+            <div class="mini-sleeve left"></div>
+            <div class="mini-sleeve right"></div>
+            <div *ngIf="tieneEstampado" class="mini-stamp"></div>
+          </div>
+          <span>Frente</span>
+        </button>
+        <button
+          class="guide-thumb"
+          [class.active]="vistaActiva === 'espalda'"
+          (click)="setVista('espalda')">
+          <div class="mini-shirt back">
+            <div class="mini-collar back-collar"></div>
+            <div class="mini-sleeve left"></div>
+            <div class="mini-sleeve right"></div>
+          </div>
+          <span>Espalda</span>
+        </button>
+        <button
+          class="guide-thumb"
+          [class.active]="vistaActiva === 'lateral'"
+          (click)="setVista('lateral')">
+          <div class="mini-shirt side">
+            <div class="mini-sleeve single"></div>
+          </div>
+          <span>Lateral</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-divider"></div>
+
+    <!-- Reposicionar estampado -->
+    <button
+      *ngIf="tieneEstampado"
+      class="panel-btn"
+      (click)="abrirEditor('editar')">
+      <ion-icon name="pencil-outline"></ion-icon>
+      <span>Editar</span>
+    </button>
+
+    <!-- Eliminar estampado -->
+    <button
+      *ngIf="tieneEstampado"
+      class="panel-btn danger"
+      (click)="limpiarEstampado()">
+      <ion-icon name="trash-outline"></ion-icon>
+      <span>Borrar</span>
+    </button>
+
+    <!-- COMPRAR — pegado al fondo del panel -->
+    <button class="btn-comprar" (click)="comprar()">
+      <ion-icon name="bag-outline"></ion-icon>
+      <span>Comprar</span>
+    </button>
+
+  </div>
+  <!-- Fin panel lateral -->
+
+  <!-- ─── Área principal (visor 3D + editor en split view) ──── -->
+  <div class="main-area" [class.editor-open]="editorAbierto">
+
+    <!-- ─── Visor 3D ─────────────────────────────────────────── -->
+    <div class="viewer-wrapper">
+
+      <div *ngIf="loading" class="loading-overlay">
+        <div class="loader-ring"></div>
+        <span class="loader-text">Cargando modelo...</span>
+      </div>
+
+      <div #threejsContainer class="threejs-container"></div>
+
+      <div class="color-chip" *ngIf="!loading">
+        <span
+          class="chip-dot"
+          [ngStyle]="{'background-color': color}">
+        </span>
+        <span class="chip-label">{{ color }}</span>
+      </div>
+
+      <div class="interaction-hint" *ngIf="!loading && mostrarHint && !editorAbierto">
+        <ion-icon name="hand-left-outline"></ion-icon>
+        <span>Arrastra para rotar</span>
+      </div>
+
+    </div>
+    <!-- Fin visor 3D -->
+
+    <!-- ─────────────────────────────────────────────────────────
+         EDITOR DE ESTAMPADO (panel inferior / lateral)
+         Visible como panel deslizante cuando editorAbierto=true.
+         Se usa [style.display] en lugar de *ngIf para que
+         #editorCanvas exista SIEMPRE en el DOM.
+    ──────────────────────────────────────────────────────────── -->
+    <div class="editor-panel" [style.display]="editorAbierto ? 'flex' : 'none'">
+      <div class="editor-panel-inner">
+
+        <div class="editor-header">
+          <h4>{{ modoEditor === 'texto' ? 'Editar texto' : 'Posicionar diseño' }}</h4>
+          <p>Arrastra, escala y rota en el lienzo</p>
+        </div>
+
+        <!-- Barra de herramientas -->
+        <div class="editor-toolbar">
+          <button class="tool-btn" (click)="flipH()" title="Voltear horizontal">
+            <ion-icon name="swap-horizontal-outline"></ion-icon>
+          </button>
+          <button class="tool-btn" (click)="flipV()" title="Voltear vertical">
+            <ion-icon name="swap-vertical-outline"></ion-icon>
+          </button>
+          <button class="tool-btn" (click)="bringForward()" title="Traer al frente">
+            <ion-icon name="chevron-up-circle-outline"></ion-icon>
+          </button>
+          <button class="tool-btn" (click)="sendBackward()" title="Enviar atrás">
+            <ion-icon name="chevron-down-circle-outline"></ion-icon>
+          </button>
+          <button class="tool-btn danger" (click)="eliminarSeleccionado()" title="Eliminar elemento">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+
+        <!-- ── Controles de texto (visibles solo cuando hay un IText seleccionado) -->
+        <div class="text-controls" *ngIf="textoSeleccionado">
+
+          <!-- Selector de color — paleta completa HTML -->
+          <div class="text-ctrl-row">
+            <span class="text-ctrl-label">Color</span>
+            <label class="color-picker-label">
+              <span class="color-picker-preview" [ngStyle]="{'background-color': textoColor}"></span>
+              <span class="color-picker-text">{{ textoColor }}</span>
+              <input
+                type="color"
+                [value]="textoColor"
+                (focus)="pauseAutoDeselect()"
+                (input)="setTextoColor($any($event.target).value)"
+                (change)="resumeAutoDeselect()"
+                (blur)="resumeAutoDeselect()"
+                class="color-picker-input">
+            </label>
+          </div>
+
+          <!-- Selector de fuente -->
+          <div class="text-ctrl-row">
+            <span class="text-ctrl-label">Fuente</span>
+            <div class="font-strip">
+              <button
+                *ngFor="let f of googleFonts"
+                class="font-btn"
+                [class.active]="f === textoFuente"
+                [ngStyle]="{'font-family': f}"
+                (mousedown)="pauseAutoDeselect()"
+                (click)="setTextoFuente(f); resumeAutoDeselect()">
+                Aa
+              </button>
+            </div>
+          </div>
+
+        </div>
+        <!-- Fin controles de texto -->
+
+        <!-- Lienzo Fabric.js — siempre en el DOM (static: true).
+             420×420 para dar más margen al dimensionar imágenes en móvil.
+             La silueta 2D de la prenda se carga como overlayImage de Fabric
+             y NO aparece en la textura Three.js (se lee del lower-canvas). -->
+        <div class="fabric-canvas-wrapper">
+          <canvas #editorCanvas width="420" height="420"></canvas>
+        </div>
+
+        <!-- Botones confirmar / cancelar -->
+        <div class="editor-actions-bar">
+          <button class="panel-btn danger" (click)="cerrarEditor(false)">
+            <ion-icon name="close-outline"></ion-icon>
+            <span>Cancelar</span>
+          </button>
+          <button class="panel-btn confirm" (click)="cerrarEditor(true)">
+            <ion-icon name="checkmark-outline"></ion-icon>
+            <span>Confirmar</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+    <!-- Fin editor panel -->
+
+  </div>
+  <!-- Fin área principal -->
+
+  <!-- ─── Canvas OCULTO — textura de alta resolución para Three.js ─
+       Fabric NO se inicializa aquí.
+  ──────────────────────────────────────────────────────────────── -->
+  <canvas
+    #previewCanvas
+    width="1024"
+    height="1024"
+    style="display:none; position:absolute; pointer-events:none;">
+  </canvas>
+
+</ion-content>

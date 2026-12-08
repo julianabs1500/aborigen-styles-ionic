@@ -1,0 +1,128 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="negro" >
+    <ion-title style="color: white;">
+      Confirmar datos
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+
+  <!-- Direccion -->
+  <ion-card>
+    <div class="displayCard">
+      <div class="textCard" >
+         <p class="enunciado">
+          Direccion de entrega :
+         </p>
+         <h2 class="respuesta">
+          {{direccion}}
+         </h2>
+
+      </div>
+      <div >
+        <img (click)="ubication()" class="logoEdit" src="../../../assets/icons/edit.svg" alt="">
+      </div>
+    </div>
+  </ion-card>
+
+    <!-- Descripcion direccion -->
+    <ion-card (click)="openPopUpDireccion($event)" >
+      <div class="displayCard">
+        <div class="textCard" >
+           <p class="enunciado">
+            Descripción de la direccion :
+           </p>
+           <h2 class="respuesta">
+            {{descripcionDireccion}}
+           </h2>
+        </div>
+        <div >
+          <img class="logoEdit" src="../../../assets/icons/edit.svg" alt="">
+        </div>
+      </div>
+    </ion-card>
+
+
+  <!-- items -->
+  <ion-card>
+    <div class="displayCard">
+      <div class="textCard" >
+         <p class="enunciado">
+         Productos :
+         </p>
+         <div class="itemsContainer">
+            <img class="itemImg"  *ngFor="let item of this.imgPoducts" [src]="item.url">
+
+         </div>
+
+      </div>
+      <div >
+        <img (click)="close()" class="logoEdit" src="../../../assets/icons/edit.svg" alt="">
+      </div>
+    </div>
+  </ion-card>
+
+
+    <!-- Metodos de pago -->
+    <ion-card (click)="openPopUpPago($event)" >
+      <div class="displayCard">
+        <div class="textCard" >
+           <p class="enunciado">
+           Metodo de pago :
+           </p>
+           <h2 class="respuesta">
+            {{user.formaPago}}
+           </h2>
+        </div>
+        <div >
+          <label for="pago">
+          <img class="logoEdit" src="../../../assets/icons/edit.svg" alt=""></label>
+        </div>
+      </div>
+    </ion-card>
+
+
+
+      <!-- Datos -->
+
+      <ion-card (click)="openPopUp($event )">
+        <div class="displayCard">
+          <div class="textCard" >
+             <p class="enunciado">
+              Entregar a:
+             </p>
+             <h2 class="respuesta">
+              Nombre : {{user.name}}
+              <br>Celular : {{user.phone}}
+             </h2>
+          </div>
+          <div >
+            <img class="logoEdit" src="../../../assets/icons/edit.svg" alt="">
+          </div>
+        </div>
+      </ion-card>
+
+<div id="checkout"></div>
+
+</ion-content>
+
+<ion-footer>
+
+  <!-- <div class="ion-padding">
+    <ion-label>Información de Tarjeta</ion-label>
+
+    <div id="card-element" style="border: 1px solid #ccc; padding: 10px; border-radius: 8px; margin-top: 10px;">
+    </div>
+  </div> -->
+
+  <!-- <ion-button (click)="onProcedToPay()" expand="block" shape="round">
+    Pagar {{ total | currency:'EUR' }}
+  </ion-button> -->
+  <ion-toolbar>
+      <div class="div-router">
+        <ion-button  (click)="onProcedToPay()" expand="block" fill="clear" shape="round">
+           Pagar {{ total | currency:'EUR' }}
+        </ion-button>
+      </div>
+  </ion-toolbar>
+</ion-footer>

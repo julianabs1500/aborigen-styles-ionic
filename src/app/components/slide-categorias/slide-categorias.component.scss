@@ -1,0 +1,43 @@
+.content{
+    display: flex;
+    flex-direction: row;
+    height: auto;
+    width: 100vw !important;
+    
+}
+.icon-categoria{
+    max-height: 35px;
+    min-height: 35px;
+    min-width: 35px;
+    max-width: 35px;
+    display: block;
+    margin: auto; 
+    
+  
+}
+.name-categoria{
+    text-align: center;
+    width: 100%;
+    font-size: 22px;
+}
+.categoria{
+   
+    display: block;
+    margin: auto;
+    margin-left: 10px;
+    cursor: pointer;
+    margin: 0 8px;
+}
+
+.select{
+    transform: scale(1.01);
+    img{
+        filter: brightness(0) saturate(100%) invert(51%) sepia(97%) saturate(4710%) hue-rotate(210deg) brightness(109%) contrast(101%);
+       }
+    color: #3880ff;
+    font-weight: bold;
+}
+
+img{
+    filter: brightness(0) invert(1);
+}

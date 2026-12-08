@@ -1,0 +1,111 @@
+ .radio-button {
+    transform: scale(2.5); /* Ajusta el valor según el tamaño deseado */
+    margin-left: 30px;
+    background-color: blueviolet !important;
+  }
+
+  ::ng-deep .radio-button input[type="radio"] {
+    background-color: red; /* Reemplaza "red" con el color deseado */
+  }
+
+  .boton-color{
+    border-radius: 100px;
+    height: 40px;
+    width: 40px;
+    margin-left: 8px;
+    border: 1.5px solid rgb(0, 0, 0);
+    margin-top: 7px;
+  }
+
+  /* Estilos para el contenedor del canvas y el botón */
+.canvas-container {
+  position: relative;
+  height: 100vh; /* Altura completa de la ventana */
+  overflow: hidden; /* Ocultar contenido que desborde */
+}
+
+/* Estilos para el botón */
+.footer-button {
+  position: fixed; /* Fijo en la parte inferior */
+  left: 50%; /* Centrando horizontalmente */
+  bottom: 20px; /* Espacio desde el fondo */
+  transform: translateX(-50%); /* Centrar el botón en el eje X */
+  padding: 10px 20px; /* Espaciado interno del botón */
+  background-color: #007bff; /* Color de fondo del botón */
+  color: white; /* Color del texto */
+  border: none; /* Sin borde */
+  border-radius: 5px; /* Bordes redondeados */
+  font-size: 16px; /* Tamaño de fuente */
+  cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+  z-index: 1000; /* Asegura que el botón esté por encima de otros elementos */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra para el botón */
+}
+
+.footer-button:hover {
+  background-color: #0056b3; /* Color de fondo al pasar el mouse */
+}
+
+.position-controls {
+  background-color: transparent; /* Color de fondo del cuadro */
+  border: 1px solid #ccc; /* Borde del cuadro */
+  border-radius: 5px; /* Bordes redondeados */
+  margin-left: 20px;
+   margin-right: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra del cuadro */
+}
+.div-tamano{
+  margin-left: 25px;
+}
+
+.position-title {
+  font-weight: bold; /* Negrita para el título */
+  margin-bottom: 10px; /* Espacio debajo del título */
+  text-align: center; /* Centrar el texto */
+}
+
+.position-row {
+  display: flex; /* Flexbox para distribuir las columnas */
+  justify-content: space-around; /* Espacio entre las columnas */
+}
+
+.axis {
+  display: flex;
+  flex-direction: column; /* Colocar los botones en columna */
+  align-items: center; /* Centrar el contenido de cada eje */
+}
+
+.axis span {
+  margin-bottom: 5px; /* Espacio entre el título del eje y los botones */
+}
+
+.footer-button {
+  position: fixed; /* Fijo en la parte inferior */
+  left: 50%; /* Centrando horizontalmente */
+  bottom: 20px; /* Espacio desde el fondo */
+  transform: translateX(-50%); /* Centrar el botón en el eje X */
+  padding: 10px 20px; /* Espaciado interno del botón */
+  background-color: #007bff; /* Color de fondo del botón */
+  color: white; /* Color del texto */
+  border: none; /* Sin borde */
+  border-radius: 5px; /* Bordes redondeados */
+  font-size: 16px; /* Tamaño de fuente */
+  cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+  z-index: 1000; /* Asegura que el botón esté por encima de otros elementos */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Sombra para el botón */
+}
+
+.footer-button:hover {
+  background-color: #0056b3; /* Color de fondo al pasar el mouse */
+}
+
+.color-container {
+  position: fixed; /* Fijo en el lado izquierdo */
+  left: 20px; /* Espacio desde la izquierda */
+  top: 20px; /* Espacio desde la parte superior */
+  display: flex;
+  flex-direction: column; /* Disposición en columna */
+  gap: 10px; /* Espacio entre los botones */
+  z-index: 1000; /* Asegura que el contenedor esté por encima de otros elementos */
+}
+
+

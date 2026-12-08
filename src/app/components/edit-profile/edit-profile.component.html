@@ -1,0 +1,108 @@
+
+<ion-content>
+  <img (click)="back()" class="back" src="../../../assets/icons/cancelLogo.svg" alt="">
+
+
+  <div class="formulario">
+    <p class="title"> Registrate</p>
+    <div class="content-form">
+
+    
+   
+     <div class="div-form">
+
+      <form id="form" [formGroup]="formClient"  >
+          <div  class="div-foto">
+                
+            
+                    <label for="file" style=" width: 100% !important;" >
+                      <p>
+                        Foto <span class="opcional">(Opcional)</span> 
+                      </p>
+                    </label>
+                    <ion-buttons slot="end">
+                      <ion-button>
+                        <label for="file">
+                          <img class="icon-camera" src="../../../../assets/auth/camara-fotografica.png" alt="">
+                        </label>
+                        <input (change)="newImg($event)"  id="file" style="display: none;" type="file" accept="image/*">
+                      </ion-button>
+                    </ion-buttons>
+                    
+                  
+                  
+          </div>
+                <div *ngIf="newImage" class="img-container">
+                    <ion-icon (click)="removeImg()" style="cursor: pointer; position: absolute; margin-top: 8px; right: 20%;  " src="../../../assets/icons/cancel.svg"></ion-icon>
+                    <img class="img" [src]="newImage" alt="">
+                  </div>
+            <ion-label position="floating">
+              Nombre
+            </ion-label>
+            
+            <ion-input required formControlName="name" type="text" inputmode="text">
+           
+            </ion-input>
+            <div class="valid" *ngIf="name.invalid && (name.dirty || name.touched)">
+              *Ingresa el nombre 
+            </div>
+         
+            <ion-label position="floating">
+              Celular
+            </ion-label>
+            <ion-input formControlName="phone" type="number" inputmode="numeric">
+            </ion-input>
+            <div class="valid" *ngIf="phone.invalid && (phone.dirty || phone.touched) ">
+              *Ingresa el numero de celular
+            </div>
+    
+          <div (click)="ubication()" class="ubication div-foto">
+            <label >
+              <p>
+                Ubicacion<span class="opcional">(Opcional)</span> 
+              </p>
+            </label>
+            <ion-buttons slot="end">
+              <ion-button>
+                <label>
+                  <ion-icon slot="icon-only" name="location-outline"></ion-icon>
+                </label>
+              </ion-button>
+            </ion-buttons>
+            
+          </div> 
+          <div *ngIf=" this.formClient.get('ubication').value ">
+            <ion-label position="floating" (click)="ubication()">
+              Descripcion de la ubicacion
+            </ion-label>
+            <ion-input placeholder="Casa, Torre, Apto..." formControlName="ubicationDescription" type="text" inputmode="text" >
+            </ion-input>
+            <!-- <div class="valid" >
+              *Indica el precio
+            </div> -->
+          </div>
+       
+         
+          
+            <ion-label position="floating">
+              email
+            </ion-label>
+            <ion-input [disabled]="true" formControlName="email" type="text" inputmode="text" required>
+            </ion-input>
+            <div class="valid" *ngIf="email.invalid && (email.dirty || email.touched)">
+              *Ingresa un email valido
+            </div>
+        
+          </form>
+       
+          
+        </div>   
+  
+    </div>
+    <div>
+      <ion-fab-button (click)="edit()"  class="boton"  style="z-index: 99;">
+        Guardar
+      </ion-fab-button>
+  </div>
+  </div>
+</ion-content>

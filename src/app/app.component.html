@@ -1,0 +1,24 @@
+<ion-app>
+  <ion-split-pane contentId="main" when="xs" [disabled]="true" >
+    <ion-menu contentId="main" menuId="principal" side="start" type="overlay">
+      <ion-header>
+        <ion-toolbar>
+          <ion-title class="colorPrimary">Aborigen styles</ion-title>
+          <ion-icon class="imgPrimaryColor" slot="end" src="../assets/icons/aborigenLogo.svg" style="margin-right: 10px;" ></ion-icon>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content style="display: flex;">
+        
+      <app-menu>
+       
+      </app-menu>
+      
+      </ion-content>
+     
+    </ion-menu>
+   
+
+    <ion-router-outlet  id="main"></ion-router-outlet>
+  </ion-split-pane>
+  <ion-img (click)="whatsapp()" class="boton-wsp" src="../assets/iconos/whatsapp.png"></ion-img>
+</ion-app>

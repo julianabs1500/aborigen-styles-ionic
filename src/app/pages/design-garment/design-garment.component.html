@@ -1,0 +1,13 @@
+<app-header componentName="Tienda"></app-header>
+<ion-content style="display: flex;">
+<div class="containerCategoria">
+    <div class="recuadro" *ngFor="let categoria of categorias" (click)="goDirect(categoria.name)"  >
+        <div class="cuadroImg">
+            <ion-img [src]="categoria.img"></ion-img>
+        </div>
+    </div>
+</div>
+
+
+
+</ion-content>
